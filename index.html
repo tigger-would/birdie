@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GREEN JUNIOR | 유소년 골프 아카데미</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background: #f4f5f2; color: #111; }
+  a { color: inherit; text-decoration: none; }
+
+  /* 상단 */
+  .top { background: #0e1a14; color: #fff; padding: 0 24px; }
+  .nav { display: flex; align-items: center; height: 60px; gap: 22px; }
+  .burger { font-size: 22px; opacity: .8; cursor: pointer; }
+  .logo { font-weight: 900; font-size: 20px; letter-spacing: -0.5px; }
+  .logo span { color: #9be15d; }
+  .menu { display: flex; gap: 22px; font-weight: 700; font-size: 16px; }
+  .menu a:hover { color: #9be15d; }
+  .right { margin-left: auto; display: flex; align-items: center; gap: 18px; font-size: 14px; }
+  .btn-line { border: 1px solid #fff; border-radius: 4px; padding: 6px 10px; }
+  .search { margin: 10px 0 14px; position: relative; }
+  .search input { width: 100%; height: 40px; border: 0; border-radius: 4px; padding: 0 44px 0 14px; font-size: 15px; }
+  .search span { position: absolute; right: 14px; top: 9px; color: #888; }
+  .tabs { display: flex; gap: 20px; font-size: 15px; padding-bottom: 12px; overflow-x: auto; white-space: nowrap; }
+  .tabs a { opacity: .75; }
+  .tabs a.on { opacity: 1; font-weight: 800; border-bottom: 3px solid #fff; padding-bottom: 9px; }
+  .tabs .hot { color: #ff6b5b; font-weight: 700; opacity: 1; }
+  .tabs .lime { color: #c8f25a; font-weight: 700; opacity: 1; }
+  .tabs .sky { color: #6fc6ff; font-weight: 700; opacity: 1; }
+
+  /* 히어로 */
+  .hero { display: grid; grid-template-columns: repeat(3, 1fr); height: 420px; }
+  .card { position: relative; overflow: hidden; color: #fff; display: flex; align-items: flex-end; padding: 26px; }
+  .card .art { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 150px; transition: transform .4s; }
+  .card:hover .art { transform: scale(1.06); }
+  .card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.6), transparent 55%); }
+  .card .txt { position: relative; z-index: 1; }
+  .card h2 { font-size: 26px; line-height: 1.3; }
+  .card p { margin-top: 8px; font-size: 14px; font-weight: 600; }
+  .tag { position: absolute; top: 24px; left: 26px; z-index: 1; font-weight: 900; font-size: 22px; }
+  .c1 { background: linear-gradient(135deg, #2f7d32, #8bc34a); }
+  .c2 { background: linear-gradient(135deg, #3c6e91, #a8d8ea); }
+  .c3 { background: linear-gradient(135deg, #a33b2f, #f4a261); }
+  .badge { border: 2px solid #fff; padding: 4px 10px; border-radius: 4px; font-size: 20px; }
+
+  /* 프로그램 칩 */
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 14px 0; }
+  .chip { width: 150px; height: 66px; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; gap: 4px; cursor: pointer; }
+  .chip b { font-size: 24px; }
+  .chip:hover { outline: 2px solid #0e1a14; }
+  .chip.more { background: transparent; }
+
+  .banner { max-width: 650px; margin: 8px auto; background: #0e1a14; color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; font-size: 14px; border-radius: 2px; }
+  .banner b { font-size: 18px; font-weight: 900; color: #c8f25a; }
+
+  .svc { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 10px 0 30px; }
+  .svc a { background: #fff; border: 1px solid #e3e5e0; border-radius: 4px; padding: 8px 12px; font-size: 14px; display: flex; gap: 6px; align-items: center; }
+  .svc a:hover { border-color: #0e1a14; }
+
+  /* 섹션 */
+  section { padding: 50px 0; }
+  .sec-title { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+  .sec-sub { color: #666; margin-bottom: 24px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .prog { background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid #e3e5e0; }
+  .prog .thumb { height: 150px; display: flex; align-items: center; justify-content: center; font-size: 64px; }
+  .prog .body { padding: 16px; }
+  .prog .age { font-size: 12px; font-weight: 700; color: #2f7d32; }
+  .prog h3 { margin: 6px 0; font-size: 18px; }
+  .prog p { font-size: 14px; color: #555; line-height: 1.5; }
+  .prog .price { margin-top: 10px; font-weight: 800; }
+
+  .dark { background: #0e1a14; color: #fff; }
+  .dark .sec-sub { color: #aab; }
+  .coach { text-align: center; }
+  .coach .face { width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 12px; background: #1f3a2b; display: flex; align-items: center; justify-content: center; font-size: 56px; }
+  .coach h3 { font-size: 17px; }
+  .coach p { font-size: 13px; color: #aab; margin-top: 4px; }
+
+  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .review { background: #fff; padding: 20px; border-radius: 8px; border: 1px solid #e3e5e0; }
+  .review .star { color: #f5b301; }
+  .review p { margin: 10px 0; line-height: 1.6; font-size: 15px; }
+  .review span { font-size: 13px; color: #777; }
+
+  .cta { background: linear-gradient(90deg, #2f7d32, #9be15d); color: #fff; border-radius: 10px; padding: 36px; display: flex; gap: 30px; align-items: center; flex-wrap: wrap; }
+  .cta h2 { font-size: 26px; flex: 1 1 260px; }
+  .cta form { display: flex; gap: 8px; flex-wrap: wrap; flex: 2 1 400px; }
+  .cta input, .cta select { height: 44px; border: 0; border-radius: 4px; padding: 0 12px; font-size: 15px; flex: 1 1 140px; }
+  .cta button { height: 44px; border: 0; border-radius: 4px; padding: 0 22px; background: #0e1a14; color: #fff; font-weight: 700; cursor: pointer; }
+
+  footer { background: #0e1a14; color: #889; font-size: 13px; padding: 30px 24px; line-height: 1.8; margin-top: 50px; }
+  footer b { color: #fff; }
+
+  @media (max-width: 900px) {
+    .menu, .right .hide-m { display: none; }
+    .hero { grid-template-columns: 1fr; height: auto; }
+    .card { height: 300px; }
+    .grid4 { grid-template-columns: repeat(2, 1fr); }
+    .reviews { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div style="background:#c8f25a;color:#0e1a14;text-align:center;font-size:13px;font-weight:700;padding:8px 12px">디자인 시안입니다. 코치, 후기, 가격, 연락처는 모두 예시이며 실제 신청은 접수되지 않습니다.</div>
+
+<header class="top">
+  <div class="nav">
+    <div class="burger">☰</div>
+    <a class="logo" href="#">GREEN<span>JUNIOR</span></a>
+    <nav class="menu">
+      <a href="#program">프로그램</a>
+      <a href="#program">레슨</a>
+      <a href="#program">캠프</a>
+      <a href="#">대회</a>
+      <a href="#coach">코치</a>
+      <a href="#review">후기</a>
+    </nav>
+    <div class="right">
+      <a class="hide-m" href="#">📍 센터 찾기</a>
+      <a class="hide-m" href="#">🔍 검색</a>
+      <a class="hide-m" href="#">📅 내 레슨</a>
+      <a class="btn-line" href="#contact">로그인 / 회원가입</a>
+    </div>
+  </div>
+  <div class="search">
+    <input placeholder="겨울방학 주니어 캠프 얼리버드 20% 할인">
+    <span>🔍</span>
+  </div>
+  <div class="tabs">
+    <a href="#">소식</a>
+    <a class="hot" href="#">겨울캠프</a>
+    <a class="on" href="#">추천</a>
+    <a href="#">첫 골프</a>
+    <a href="#">그룹레슨</a>
+    <a href="#">1:1 레슨</a>
+    <a class="lime" href="#">주니어 대회</a>
+    <a class="sky" href="#">필드 체험</a>
+    <a href="#">장비 대여</a>
+  </div>
+</header>
+
+<div class="hero">
+  <a class="card c1" href="#program">
+    <div class="tag">WINTER CAMP</div>
+    <div class="art">⛳</div>
+    <div class="txt"><h2>겨울방학<br>주니어 골프 캠프</h2><p>초등 1~6학년 · 4주 과정</p></div>
+  </a>
+  <a class="card c2" href="#contact">
+    <div class="tag"><span class="badge">무료</span></div>
+    <div class="art">🏌️</div>
+    <div class="txt"><h2>처음 잡는 골프채<br>무료 체험 레슨</h2><p>7세부터 · 장비 무료 대여</p></div>
+  </a>
+  <a class="card c3" href="#">
+    <div class="tag">2027 대회 일정</div>
+    <div class="art">🏆</div>
+    <div class="txt"><h2>꿈나무 골프대회<br>참가 신청 오픈</h2><p>U-10 · U-13 · U-16 부문</p></div>
+  </a>
+</div>
+
+<div class="wrap">
+  <div class="chips">
+    <div class="chip" style="background:#e9f3e1"><b>🐣</b>키즈 입문반 (7~9세)</div>
+    <div class="chip" style="background:#f6e9e4"><b>🏌️‍♀️</b>초등 기초반</div>
+    <div class="chip" style="background:#e4ebf4"><b>🎯</b>숏게임 집중반</div>
+    <div class="chip" style="background:#f2ede3"><b>🏌️</b>중등 선수반</div>
+    <div class="chip" style="background:#ece8f3"><b>⛳</b>필드 라운딩</div>
+    <div class="chip" style="background:#e7f1ef"><b>📹</b>스윙 영상 분석</div>
+    <div class="chip" style="background:#f4ece0"><b>💪</b>골프 체력반</div>
+    <div class="chip" style="background:#f3e4e8"><b>👨‍👧</b>부모와 함께</div>
+    <div class="chip" style="background:#e3eef3"><b>🧠</b>멘탈 코칭</div>
+    <div class="chip more"><b>→</b>전체 프로그램</div>
+  </div>
+
+  <div class="banner"><span>우리 아이의 2026 골프 성장 기록 보기 ›</span><b>RECAP 2026</b></div>
+
+  <div class="svc">
+    <a href="#">📍 센터 찾기</a>
+    <a href="#">🎁 첫 달 50% 할인</a>
+    <a href="#">📅 레슨 예약</a>
+    <a href="#">🏆 대회 일정</a>
+    <a href="#">⭐ 체험단</a>
+    <a href="#">🎒 장비 대여</a>
+    <a href="#">👕 유니폼 샵</a>
+    <a href="#">📊 성장 리포트</a>
+    <a href="#">🚌 셔틀 안내</a>
+    <a href="#">💬 학부모 커뮤니티</a>
+    <a href="#">📞 상담 신청</a>
+    <a href="#">☰ 서비스 전체보기</a>
+  </div>
+</div>
+
+<section id="program">
+  <div class="wrap">
+    <div class="sec-title">연령별 추천 프로그램</div>
+    <div class="sec-sub">아이 나이와 실력에 맞춰 골라보세요.</div>
+    <div class="grid4">
+      <div class="prog"><div class="thumb" style="background:#e9f3e1">🐣</div><div class="body"><div class="age">7~9세</div><h3>키즈 입문반</h3><p>놀이로 배우는 골프. 공 맞히는 재미부터 시작해요.</p><div class="price">월 180,000원</div></div></div>
+      <div class="prog"><div class="thumb" style="background:#e4ebf4">🏌️‍♀️</div><div class="body"><div class="age">10~12세</div><h3>초등 기초반</h3><p>바른 자세와 기본 스윙. 주 2회 소그룹 수업.</p><div class="price">월 240,000원</div></div></div>
+      <div class="prog"><div class="thumb" style="background:#f2ede3">🏌️</div><div class="body"><div class="age">13~16세</div><h3>중등 선수반</h3><p>대회 준비 과정. 필드 실전과 코스 전략까지.</p><div class="price">월 420,000원</div></div></div>
+      <div class="prog"><div class="thumb" style="background:#f3e4e8">👨‍👧</div><div class="body"><div class="age">전 연령</div><h3>부모와 함께</h3><p>주말 가족 레슨. 아이와 같이 필드에 나가요.</p><div class="price">회당 90,000원</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="coach" class="dark">
+  <div class="wrap">
+    <div class="sec-title">코치진</div>
+    <div class="sec-sub">화면 구성을 위한 가상의 코치입니다.</div>
+    <div class="grid4">
+      <div class="coach"><div class="face">🧑‍🏫</div><h3>김그린 수석코치</h3><p>KPGA 투어 프로 · 지도 12년</p></div>
+      <div class="coach"><div class="face">👩‍🏫</div><h3>이버디 코치</h3><p>KLPGA 정회원 · 키즈 전문</p></div>
+      <div class="coach"><div class="face">🧑‍💼</div><h3>박이글 코치</h3><p>숏게임·퍼팅 전문</p></div>
+      <div class="coach"><div class="face">🧘</div><h3>최파 코치</h3><p>체력·멘탈 코칭</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="review">
+  <div class="wrap">
+    <div class="sec-title">학부모 후기</div>
+    <div class="sec-sub">화면 구성을 위한 예시 문구입니다.</div>
+    <div class="reviews">
+      <div class="review"><div class="star">★★★★★</div><p>게임만 하던 아이가 주말마다 먼저 연습장 가자고 해요.</p><span>초3 학부모 · 키즈 입문반</span></div>
+      <div class="review"><div class="star">★★★★★</div><p>영상 분석 리포트가 매달 와서 성장이 눈에 보여요.</p><span>초5 학부모 · 초등 기초반</span></div>
+      <div class="review"><div class="star">★★★★★</div><p>첫 대회에서 입상했어요. 코치님들 정말 감사해요!</p><span>중2 학부모 · 중등 선수반</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta">
+      <h2>무료 체험 레슨<br>지금 신청하세요</h2>
+      <form onsubmit="event.preventDefault(); alert('시안 화면이라 신청은 접수되지 않습니다.'); this.reset();">
+        <input required placeholder="아이 이름">
+        <select required>
+          <option value="">나이 선택</option>
+          <option>7~9세</option><option>10~12세</option><option>13~16세</option>
+        </select>
+        <input required type="tel" placeholder="보호자 연락처">
+        <button>신청하기</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>GREEN JUNIOR 유소년 골프 아카데미</b><br>
+  대표 홍길동 · 사업자등록번호 000-00-00000 · 서울시 OO구 OO로 00<br>
+  고객센터 1600-0000 (평일 10:00~19:00) · help@greenjunior.kr<br>
+  © 2026 GREEN JUNIOR. All rights reserved.
+</footer>
+
+</body>
+</html>
